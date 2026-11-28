@@ -1,13 +1,20 @@
 # vehicle class holds the ground truth for vehicle movement and transactions
 from Communication.message import Message
 
+# ==========================Vehicle Class=======================
+
+"""
+Vehicle class holds ground truth for vehicle position, velocity, and acceleration
+It also has methods to generate messages that get sent over network to other vehicles
+"""
+
+# ===============================================================
+
 class Vehicle:
 
-    #--------------------------------------------------------
-    # constructor for vehicle 
+    # =====================Constructor for Vehicle=================================
 
     # @params
-   
     #  -  vehicle_id: unique identifier for each vehicle
     #  -  lane: number that corresponds to what line vehicle is in
     #  -  pos_x: vehicle position on relative x axis
@@ -16,11 +23,12 @@ class Vehicle:
     #  -  v_y: velocity on relative y axis
     #  -  a_x: acceleration on relative x axis
     #  -  a_y: accerleration on relative y axis
-    #  -  movement_type: what vehicle movement model are we testing:
+    #  -  movement_type: what vehicle movement model are we testing (one at a time):
     #               - constant speed
     #               - acceleration  
     #               - breaking
     #               - lane changing 
+    # ===============================================================================
     
     def __init__(self, vehicle_id, lane, pos_x, pos_y, v_x, v_y, a_x, a_y, movement_model):
         self.vehicle_id = vehicle_id
@@ -36,14 +44,24 @@ class Vehicle:
 
         self.movement_model = movement_model
 
-    #--------------------------------------------------------
-    # Ground truth models updates to update vehicle position and velocity 
+    
+    # =======================Vehicle update method==============================
+    # Vehicle update method
+
+    # Each vehicle holds the "Ground truth". 
+    # Vehicle updates "true" vehicle position and velocity 
 
     # Note: uses the constant-acceleration model to calculate x and y position independently
 
     # @params
 
     # dt: change in time since last update
+
+    # @return 
+    
+    # NONE
+    # ===========================================================================
+    
     def update(self, dt):
 
         #updating vehicle x and y position 
@@ -54,15 +72,32 @@ class Vehicle:
         self.v_x += self.a_x * dt
         self.v_y += self.a_y * dt
 
-    #-------------------------------------------------------
-    # Changes the type of model the vehicle is usign in simulations 
-    # Options include: constant speed, acceleration, breaking, and changing lanes
+    #===============================Change Vehicle Movement Model method==============================
+    # Changes the type of model the vehicle is using in simulations 
+    # Options include: constant speed, acceleration, breaking, and changing lanes (found in /MovementModel/...)
+
+    # @params 
+    # dt: change in time in simulation 
+
+    # @returns
+    # NONE
+    #=================================================================================================
     
     def apply_movement_model(self, dt):
         self.movement_model.update(self,dt)
-
-    #-------------------------------------------------------
+    
+    #=========================Genereate messages between Vehicles========================
     # Generates messages that vehicles will send over the network
+    # Uses the Message class in /Communication/message.py
+
+    # @params
+    # timestamp
+    # pos_uncertainty: the calculated uncertainty between actual position and calculated position 
+    # vel_uncertainty: the calculated uncertainty between actual velocity and calculated velocity
+
+    # @returns 
+    # Message object with vehicle information
+    #====================================================================================
 
     def generate_message(self, timestamp, pos_uncertainty, vel_uncertainty):
 
@@ -84,8 +119,12 @@ class Vehicle:
             vel_uncertainty=vel_uncertainty
         )
 
-    #------------------------------------------------------
-    # Returns the actual ground truth of a given vehicle
+    #=========================Get Vehicle Ground Truth==============================
+    # Returns the actual ground truth of a given vehicle in dictionary
+
+    # @returns 
+    # dictionary of vehicle ground truths
+    #=============================================================
 
     def get_ground_truth(self):
 
@@ -99,5 +138,4 @@ class Vehicle:
             "ax": self.a_x,
             "ay": self.a_y
         }
-    
 
