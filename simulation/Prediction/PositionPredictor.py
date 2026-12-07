@@ -1,20 +1,29 @@
 #class that takes in data from vehicle messages and calculates metrics. To be checked against ground truth
 from Communication.message import Message as message
 
+# ==========================PositionPredictor Class=======================
+
+"""
+Returns position and velocity for vehicle based on information from message.
+"""
+
+# ===============================================================
+
 class PositionPredictor:
 
     def __init__(self):
         pass
 
-#--------------------------------------------------------------------   
+#=========================Predict position method===========================  
     # @params
-    # message - message from vehicles 
+    # message - message from vehicles as type Message
     # current_time of simulation 
 
     # @return
     # predicted_x: x position based on message data
     # predicted_y: y position based on message data
-    def predict(self, message, current_time):
+    
+    def predict_pos(self, message, current_time):
         age = current_time - message.timestamp
         
         predicted_pos_x = (message.pos_x + message.v_x * age + 0.5 * message.a_x * age**2)
@@ -23,7 +32,17 @@ class PositionPredictor:
         
         return predicted_pos_x, predicted_pos_y
 
-#-------------------------------------------------
+#==========================Predict state method========================================
+    #@params
+    # message - message from vehicles as type Message
+    # current_time of simulation 
+
+    # @return
+    # predicted_x: x position based on message data
+    # predicted_y: y position based on message data
+    # predicted_vx: velociity on x axis based on message data
+    # predicted_vx: velocity on y axis based on message data
+
     def predict_state(self,message,current_time):
         
         age = self.calculate_age(
