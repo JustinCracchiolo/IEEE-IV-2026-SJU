@@ -29,7 +29,7 @@ class FixedAoI(
             - message.timestamp
         )
 
-    def accept(
+    def accept_message(
         self,
         message,
         current_time

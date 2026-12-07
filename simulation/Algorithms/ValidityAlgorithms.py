@@ -3,7 +3,7 @@ from abc import ABC, abstractmethod
 class ValidityAlgorithm(ABC):
 
     @abstractmethod
-    def accept(self,message,current_time):
+    def accept_message(self,message,current_time):
         pass
 
     

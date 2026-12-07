@@ -28,12 +28,12 @@ class PositionPredictor:
         
         predicted_pos_x = (message.pos_x + message.v_x * age + 0.5 * message.a_x * age**2)
         
-        predicted_pos_y = (message.y + message.vy * age + 0.5 * message.ay * age**2)
+        predicted_pos_y = (message.pos_y + message.v_y * age + 0.5 * message.a_y * age**2)
         
         return predicted_pos_x, predicted_pos_y
 
 #==========================Predict state method========================================
-    #@params
+    # @params
     # message - message from vehicles as type Message
     # current_time of simulation 
 

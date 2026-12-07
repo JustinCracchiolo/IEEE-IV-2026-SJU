@@ -8,7 +8,7 @@ class NoFilterAlgorithm(
 
         self.name = "No Filter"
 
-    def accept(
+    def accept_message(
         self,
         message,
         current_time

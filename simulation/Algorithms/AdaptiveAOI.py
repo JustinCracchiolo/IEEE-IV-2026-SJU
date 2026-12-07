@@ -1,13 +1,27 @@
 from Algorithms.ValidityAlgorithms import ValidityAlgorithm
+# ==========================Adaptive AOI Class=======================
+
+"""
+Use different age limits based on observed movement (constant speed, acceleration,
+braking, lane change). Document the policy; tune using calibration scenarios only.
+"""
+
+# ===================================================================
 
 class AdaptiveAoIAlgorithm(
     ValidityAlgorithm
 ):
 
+    #=====================Constructor for Adaptive AOI=================================
+        # Returns:
+        # - dict of age limits for 4 different kind of movement models
+    #=================================================================================
+
     def __init__(self):
 
         self.name = "Adaptive AoI"
 
+        #age limits for different kinds of movement. CAN BE FINE TUNED
         self.age_limits = {
 
             "constant_speed": 0.50,
@@ -19,18 +33,30 @@ class AdaptiveAoIAlgorithm(
             "lane_change": 0.10
         }
 
-    def calculate_aoi(
-        self,
-        message,
-        current_time
-    ):
+    # =======================Calculate AOI method=============================
+        # Parameters:
+        # - message: of type Message
+        # - current_time
+    
+        # Returns:
+        # - age of information: current_time - time message created
+    # ===========================================================================
+    def calculate_aoi(self, message,current_time):
 
-        return (
-            current_time
-            - message.timestamp
-        )
+        return (current_time- message.timestamp)
 
-    def accept(
+    # =======================Accept message method==============================
+        # Description:
+        # - Determines if AdaptiveAOI model will accept a message based on its age
+    
+        # Parameters:
+        # - message: of type Message
+        # - current_time
+
+        # Return:
+        # - True or False
+    # ===========================================================================
+    def accept_message(
         self,
         message,
         current_time

@@ -1,37 +1,32 @@
-# class for message communication between vehicles
-# constructor for Message 
+# ==========================Message Class=======================
+
+"""
+"""
+
+# ===================================================================
 
 class Message:
 
-#---------------------------------------------
-
-# @params
-   
-# object_id: vehicle id  
-# pos_x: vehicle position on relative x axis 
-# pos_y: vehicle position on relative y axis
-# v_x: vehicle velocity on relative x axis 
-# v_y: vehicle velocity on relative y axis
-# a_x: vehicle acceleration on relative x axis 
-# a_y: vehicle acceleration on relative y axis
-# timestamp
-# pos_std: uncertainty in position 
-# vel_std: uncertainty in velocity
-    
-    def __init__(
-        self,
-        object_id,
-        pos_x,
-        pos_y,
-        v_x,
-        v_y,
-        a_x,
-        a_y,
-        timestamp,
-        pos_std,
-        vel_std
-    ):
-
+    #=====================Constructor for Message=================================
+        # Parameters:
+        # - object_id: from vehicle class 
+        # - pos_x
+        # - pos_y
+        # - v_x
+        # - v_y 
+        # - a_x 
+        # - a_y 
+        # - timestamp: time message was created
+        # - pos_uncertainty
+        # - vel_uncertainty
+        # - movement_model
+         
+        # Returns:
+        # - NONE
+    #================================================================================= 
+    def __init__(self, object_id, pos_x, pos_y, v_x, v_y, a_x, a_y,timestamp,
+                 pos_uncertainty, vel_uncertainty, movement_model):
+        
         self.object_id = object_id
 
         self.pos_x = pos_x
@@ -45,35 +40,71 @@ class Message:
 
         self.timestamp = timestamp
 
-        self.pos_uncertainty = pos_std
-        self.vel_uncertainty = vel_std
+        self.pos_uncertainty = pos_uncertainty
+        self.vel_uncertainty = vel_uncertainty
 
+        self.movement_model = movement_model
 
-#--------------------------------------------------------------------
-# Gets the age of information based on the current time and the timestamp
-    
+    #=====================Get Age of Information=====================================
+        # Parameters:
+        # - current_time
+
+        # Returns:
+        # - age of the message
+    #=================================================================================
+
     def get_aoi(self, current_time):
-        return current_time - self.timestamp
 
-#--------------------------------------------------------------------
-# Gets the Message in object notation so it's easier to read and can be put into CSV file
+        return (current_time - self.timestamp)
 
-    def to_object(self):
+    #=====================Convert Message to dictionary=====================================
+        # Parameters:
+        # - NONE
         
+        # Returns:
+        # - dict of all the attributes of Message
+    #=================================================================================
+    def to_dict(self):
+
         return {
+
             "object_id": self.object_id,
-            
+
             "pos_x": self.pos_x,
             "pos_y": self.pos_y,
-            
+
             "v_x": self.v_x,
             "v_y": self.v_y,
-            
+
             "a_x": self.a_x,
             "a_y": self.a_y,
-            
+
             "timestamp": self.timestamp,
-            
-            "pos_std": self.pos_std,
-            "vel_std": self.vel_std
+
+            "pos_uncertainty":
+                self.pos_uncertainty,
+
+            "vel_uncertainty":
+                self.vel_uncertainty,
+
+            "movement_type":
+                self.movement_type
         }
+
+     #=====================Stringify Message=====================================
+            # Parameters:
+            # - NONE
+            
+            # Returns:
+            # - String of Message attributes
+    #=================================================================================
+
+    def __str__(self):
+
+        return (
+            f"Message("
+            f"id={self.object_id}, "
+            f"time={self.timestamp:.3f}, "
+            f"x={self.pos_x:.2f}, "
+            f"y={self.pos_y:.2f})"
+        )

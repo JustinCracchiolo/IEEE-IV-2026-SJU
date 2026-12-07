@@ -4,17 +4,35 @@ from Communication.message import Message
 # ==========================Vehicle Class=======================
 
 """
-Vehicle class holds ground truth for vehicle position, velocity, and acceleration
-It also has methods to generate messages that get sent over network to other vehicles
+Represents a vehicle in the simulation.
+
+Each Vehicle maintains the ground-truth state used for
+evaluation purposes, including its true position,
+velocity, and acceleration.
+
+Vehicles can generate V2V perception messages that
+contain a snapshot of their current state for use by
+receiving vehicles.
 """
+
+"""
+Contents:
+    - constructor 
+    - update ground truth
+    - change movement model 
+    - generate Message
+    - get ground truth
+"""
+
 
 # ===============================================================
 
 class Vehicle:
 
-    # =====================Constructor for Vehicle=================================
+    # ====================Constructor for Vehicle====================
+    # Description: makes a new vehicle to add to simulation
 
-    # @params
+    # Parameters:
     #  -  vehicle_id: unique identifier for each vehicle
     #  -  lane: number that corresponds to what line vehicle is in
     #  -  pos_x: vehicle position on relative x axis
@@ -23,14 +41,18 @@ class Vehicle:
     #  -  v_y: velocity on relative y axis
     #  -  a_x: acceleration on relative x axis
     #  -  a_y: accerleration on relative y axis
-    #  -  movement_type: what vehicle movement model are we testing (one at a time):
+    #  -  movement_model: what vehicle movement model are we testing (one at a time):
     #               - constant speed
     #               - acceleration  
-    #               - breaking
+    #               - braking
     #               - lane changing 
-    # ===============================================================================
+
+    # Return:
+    # - NONE
+    # =====================================================================
     
     def __init__(self, vehicle_id, lane, pos_x, pos_y, v_x, v_y, a_x, a_y, movement_model):
+        
         self.vehicle_id = vehicle_id
 
         self.pos_x = pos_x
@@ -46,20 +68,14 @@ class Vehicle:
 
     
     # =======================Vehicle update method==============================
-    # Vehicle update method
-
-    # Each vehicle holds the "Ground truth". 
-    # Vehicle updates "true" vehicle position and velocity 
-
+    # Description: Update the vehicles true position and velcoity (ground truth)
     # Note: uses the constant-acceleration model to calculate x and y position independently
 
-    # @params
+    # Parameters:
+    # - dt: change in time since last update
 
-    # dt: change in time since last update
-
-    # @return 
-    
-    # NONE
+    # Returns:
+    # - NONE
     # ===========================================================================
     
     def update(self, dt):
@@ -73,30 +89,34 @@ class Vehicle:
         self.v_y += self.a_y * dt
 
     #===============================Change Vehicle Movement Model method==============================
-    # Changes the type of model the vehicle is using in simulations 
-    # Options include: constant speed, acceleration, breaking, and changing lanes (found in /MovementModel/...)
+    
+    # Description:
+    # - Changes the type of model the vehicle is using in simulations 
+    # - Options include: constant speed, acceleration, breaking, and changing lanes (found in /MovementModel/...)
 
-    # @params 
-    # dt: change in time in simulation 
+    # Parameters: 
+    # - dt: change in time in simulation 
 
-    # @returns
-    # NONE
+    # Returns:
+    # - NONE
     #=================================================================================================
     
     def apply_movement_model(self, dt):
         self.movement_model.update(self,dt)
     
     #=========================Genereate messages between Vehicles========================
-    # Generates messages that vehicles will send over the network
-    # Uses the Message class in /Communication/message.py
+    
+    # Description:
+    # - Generates messages that vehicles will send over the network
+    # - Uses the Message class in /Communication/message.py
 
-    # @params
-    # timestamp
-    # pos_uncertainty: the calculated uncertainty between actual position and calculated position 
-    # vel_uncertainty: the calculated uncertainty between actual velocity and calculated velocity
+    # Parameters: 
+    # - timestamp
+    # - pos_uncertainty: the calculated uncertainty between actual position and calculated position 
+    # - vel_uncertainty: the calculated uncertainty between actual velocity and calculated velocity
 
-    # @returns 
-    # Message object with vehicle information
+    # Returns:  
+    # - Message object with vehicle information
     #====================================================================================
 
     def generate_message(self, timestamp, pos_uncertainty, vel_uncertainty):
@@ -120,11 +140,11 @@ class Vehicle:
         )
 
     #=========================Get Vehicle Ground Truth==============================
-    # Returns the actual ground truth of a given vehicle in dictionary
+    # Description: Returns the actual ground truth of a given vehicle in dictionary
 
-    # @returns 
-    # dictionary of vehicle ground truths
-    #=============================================================
+    #Returns: 
+    # - dictionary of vehicle ground truths
+    #===============================================================================
 
     def get_ground_truth(self):
 
