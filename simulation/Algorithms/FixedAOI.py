@@ -1,4 +1,5 @@
 from Algorithms.ValidityAlgorithms import ValidityAlgorithm
+from Communication.message import Message
 
 class FixedAoI(
     ValidityAlgorithm

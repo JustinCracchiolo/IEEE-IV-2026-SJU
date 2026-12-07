@@ -1,4 +1,3 @@
-# vehicle class holds the ground truth for vehicle movement and transactions
 from Communication.message import Message
 
 # ==========================Vehicle Class=======================
@@ -136,7 +135,9 @@ class Vehicle:
             timestamp=timestamp,
 
             pos_uncertainty=pos_uncertainty,
-            vel_uncertainty=vel_uncertainty
+            vel_uncertainty=vel_uncertainty,
+
+            movement_model = self.movement_model
         )
 
     #=========================Get Vehicle Ground Truth==============================

@@ -1,4 +1,5 @@
 from Algorithms.ValidityAlgorithms import ValidityAlgorithm
+from Communication.message import Message
 # ==========================Adaptive AOI Class=======================
 
 """
@@ -33,18 +34,6 @@ class AdaptiveAoIAlgorithm(
             "lane_change": 0.10
         }
 
-    # =======================Calculate AOI method=============================
-        # Parameters:
-        # - message: of type Message
-        # - current_time
-    
-        # Returns:
-        # - age of information: current_time - time message created
-    # ===========================================================================
-    def calculate_aoi(self, message,current_time):
-
-        return (current_time- message.timestamp)
-
     # =======================Accept message method==============================
         # Description:
         # - Determines if AdaptiveAOI model will accept a message based on its age
@@ -56,21 +45,10 @@ class AdaptiveAoIAlgorithm(
         # Return:
         # - True or False
     # ===========================================================================
-    def accept_message(
-        self,
-        message,
-        current_time
-    ):
+    def accept_message(self,message,current_time):
 
-        aoi = self.calculate_aoi(
-            message,
-            current_time
-        )
+        aoi = message.get_aoi(current_time)
 
-        threshold = (
-            self.age_limits[
-                message.movement_type
-            ]
-        )
+        threshold = (self.age_limits[message.movement_model])
 
         return aoi <= threshold

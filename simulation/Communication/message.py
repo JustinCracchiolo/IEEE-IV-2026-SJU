@@ -91,12 +91,12 @@ class Message:
                 self.movement_type
         }
 
-     #=====================Stringify Message=====================================
-            # Parameters:
-            # - NONE
+    #=====================Stringify Message=====================================
+        # Parameters:
+        # - NONE
             
-            # Returns:
-            # - String of Message attributes
+        # Returns:
+        # - String of Message attributes
     #=================================================================================
 
     def __str__(self):

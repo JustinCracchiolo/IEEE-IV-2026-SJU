@@ -1,5 +1,6 @@
 from scipy.stats import norm
 from Algorithms.ValidityAlgorithms import ValidityAlgorithm
+from Communication.message import Message
 
 # ==========================ADVE Algorithm Class=======================
 """
