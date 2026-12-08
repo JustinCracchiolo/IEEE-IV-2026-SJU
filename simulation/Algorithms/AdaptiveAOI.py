@@ -9,9 +9,7 @@ braking, lane change). Document the policy; tune using calibration scenarios onl
 
 # ===================================================================
 
-class AdaptiveAoIAlgorithm(
-    ValidityAlgorithm
-):
+class AdaptiveAoIAlgorithm(ValidityAlgorithm):
 
     #=====================Constructor for Adaptive AOI=================================
         # Returns:

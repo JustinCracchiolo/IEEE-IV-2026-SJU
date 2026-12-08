@@ -1,47 +1,48 @@
 from Algorithms.ValidityAlgorithms import ValidityAlgorithm
 from Communication.message import Message
 
-class FixedAoI(
-    ValidityAlgorithm
-):
+# ==========================Fixed AOI Algorithm Class=======================
+"""
+Fixed AOI Algorithm.
 
-    def __init__(
-        self,
-        threshold_seconds
-    ):
+A message is accepted if it's age is less than a threshold
+    - T = 100 ms 
+    - T = 200 ms 
+    - T = 500 ms
+"""
+# ===================================================================
+class FixedAoI(ValidityAlgorithm):
 
-        self.threshold = (
-            threshold_seconds
-        )
+    # =====================Constructor for Fixed AOI==============================
+        #
+        # Parameters:
+        # - threshold_seconds: Maximum acceptable age of a message
+
+        # Returns:
+        # - None
+    # ======================================================================
+
+    def __init__(self,threshold_seconds):
+
+        self.threshold = (threshold_seconds)
 
         self.name = (
             f"Fixed AoI "
             f"({threshold_seconds}s)"
         )
 
-    def calculate_aoi(
-        self,
-        message,
-        current_time
-    ):
+    # =====================Accept Message for Fixed AOI==============================
+        # Description: Calculates aoi and determines wheter message should be accepted
+        # Parameters:
+        # - message: Message from a vehicle
+        # - current_time
 
-        return (
-            current_time
-            - message.timestamp
-        )
+        # Returns:
+        # - True/False
+    # ======================================================================
 
-    def accept_message(
-        self,
-        message,
-        current_time
-    ):
+    def accept_message(self, message, current_time):
 
-        aoi = self.calculate_aoi(
-            message,
-            current_time
-        )
+        aoi = message.get_aoi(current_time)
 
-        return (
-            aoi
-            <= self.threshold
-        )
+        return (aoi <= self.threshold)

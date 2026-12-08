@@ -1,18 +1,38 @@
 from Algorithms.ValidityAlgorithms import ValidityAlgorithm
 from Communication.message import Message
 
-class NoFilterAlgorithm(
-    ValidityAlgorithm
-):
+# ==========================No filter Algorithm Class=======================
+"""
+No filter Algorithm.
 
+All messages are accepted regardless of age
+"""
+# ===========================================================================
+
+class NoFilterAlgorithm(ValidityAlgorithm):
+
+    # =====================Constructor for No filter==============================
+        #
+        # Parameters:
+        # - None
+    
+        # Returns:
+        # - None
+    # =============================================================================
     def __init__(self):
 
         self.name = "No Filter"
 
-    def accept_message(
-        self,
-        message,
-        current_time
-    ):
+    # =====================Accept Message for No filter==============================
+        # Description: always accepts message (returns true)
 
+        # Parameters 
+        # - message
+        # - current_time 
+        # Note: the parameters are not used for this implementation
+    
+        # Returns:
+        # - True
+    # ======================================================================
+    def accept_message(self, message, current_time):
         return True

@@ -21,9 +21,7 @@ greater than or equal to the probability threshold.
 """
 # ===================================================================
 
-class ADVEAlgorithm(
-    ValidityAlgorithm
-):
+class ADVEAlgorithm(ValidityAlgorithm):
 
     # =====================Constructor for ADVE==============================
     #
@@ -41,12 +39,7 @@ class ADVEAlgorithm(
     # Returns:
     # - None
     # ======================================================================
-    def __init__(
-        self,
-        validity_threshold,
-        probability_threshold=0.95,
-        process_noise=0.5
-    ):
+    def __init__(self, validity_threshold, probability_threshold=0.95, process_noise=0.5):
 
         self.name = "ADVE"
 
@@ -55,28 +48,6 @@ class ADVEAlgorithm(
         self.probability_threshold = (probability_threshold)
 
         self.process_noise = (process_noise)
-
-
-    # =====================Calculate Age of Information======================
-    #
-    # Computes the Age of Information (AoI) for a received message.
-    #
-    # AoI = Current Time - Message Generation Time
-    #
-    # Parameters:
-    # - message: received vehicle message
-    # - current_time: current simulation time
-    #
-    # Returns:
-    # - Age of Information (seconds)
-    # ======================================================================
-    def calculate_aoi(
-        self,
-        message,
-        current_time
-    ):
-
-        return (current_time - message.timestamp)
 
     # =====================Estimate Position Variance========================
     #
@@ -101,11 +72,7 @@ class ADVEAlgorithm(
     # Returns:
     # - Estimated position variance
     # ======================================================================
-    def estimate_position_variance(
-        self,
-        message,
-        age
-    ):
+    def estimate_position_variance(self, message, age):
 
         sigma_p = (message.pos_uncertainty)
 
@@ -132,10 +99,7 @@ class ADVEAlgorithm(
     # Returns:
     # - Probability that the observation remains valid
     # ======================================================================
-    def estimate_validity_probability(
-        self,
-        variance
-    ):
+    def estimate_validity_probability(self,variance):
 
         sigma = variance**0.5
 
@@ -176,39 +140,19 @@ class ADVEAlgorithm(
     #         P(valid) >= probability_threshold
     #
     # Parameters:
-    # - message: received vehicle message
+    # - message: received vehicle message of type Message
     # - current_time: current simulation time
     #
     # Returns:
     # - True  -> accept message
     # - False -> reject message
     # ======================================================================
-    def accept_message(
-        self,
-        message,
-        current_time
-    ):
+    def accept_message(self,message,current_time):
 
-        age = self.calculate_aoi(
-            message,
-            current_time
-        )
+        age = message.get_aoi(current_time)
 
-        variance = (
-            self.estimate_position_variance(
-                message,
-                age
-            )
-        )
+        variance = (self.estimate_position_variance(message,age))
 
-        probability = (
-            self.estimate_validity_probability(
-                variance
-            )
-        )
+        probability = (self.estimate_validity_probability(variance))
 
-        return (
-            probability
-            >=
-            self.probability_threshold
-        )
+        return (probability >= self.probability_threshold)
