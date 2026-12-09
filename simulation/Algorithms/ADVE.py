@@ -19,6 +19,14 @@ A message is accepted if the estimated probability that the
 position error remains within the acceptable threshold is
 greater than or equal to the probability threshold.
 """
+
+"""
+Contents:
+    - constructor  
+    - estimate position variance
+    - esitmate validity probability
+    - accept message 
+"""
 # ===================================================================
 
 class ADVEAlgorithm(ValidityAlgorithm):

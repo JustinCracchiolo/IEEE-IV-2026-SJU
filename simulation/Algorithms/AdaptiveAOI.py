@@ -7,6 +7,11 @@ Use different age limits based on observed movement (constant speed, acceleratio
 braking, lane change). Document the policy; tune using calibration scenarios only.
 """
 
+"""
+Contents:
+    - constructor
+    - accept message 
+"""
 # ===================================================================
 
 class AdaptiveAoIAlgorithm(ValidityAlgorithm):

@@ -10,6 +10,12 @@ A message is accepted if it's age is less than a threshold
     - T = 200 ms 
     - T = 500 ms
 """
+
+"""
+Contents:
+    - constructor 
+    - accept message
+"""
 # ===================================================================
 class FixedAoI(ValidityAlgorithm):
 

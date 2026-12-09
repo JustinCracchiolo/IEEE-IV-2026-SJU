@@ -22,8 +22,6 @@ Contents:
     - generate Message
     - get ground truth
 """
-
-
 # ===============================================================
 
 class Vehicle:

@@ -1,20 +1,31 @@
 import random
 
-#network class simulates delays transmitting messages between vehicles
+# ==========================Network Class=======================
+"""
+Network determines is a Message should be delivered over the network.
+It also keeps track of messages that have been delivered or those
+stil in transit.
+"""
+# ===================================================================
 
 class Network:
 
-#--------------------------------------------------------
-# constructor for Network 
+    # ==========================Network Consturctor=======================
 
-# @params
+    # Description: Set the parameters to min and max delay on 
+    #              messages as well as packet loss 
+
+    # Parameters:
     #  -  delay: communication dealy between messages is between 20-500 ms
     #  -  packet_loss: [0, 0.05, 0.1, 0.2]
-    #  -  in_transit- an array that contains tuple of the arrival_time of a message and the message itself
+    #  -  in_transit- an array that contains tuple of the arrival_time of 
+    #                 a message and the message itself
 
-    
-    def __init__(self, delay_min=0.02, delay_max=0.5,
-                 packet_loss=0.05): #note: packet loss has to be a range of values
+    # Return:
+    # - None
+    # ==============================================================
+    def __init__(self, delay_min=0.02, delay_max=0.5, packet_loss=0.05): 
+        #NOTE: packet loss has to be a range of values [TO CHANGE]
 
         self.delay_min = delay_min
         self.delay_max = delay_max
@@ -22,43 +33,45 @@ class Network:
 
         self.in_transit = []
 
-#--------------------------------------------------------
-# sending a message over the network
-
-# @params 
-
-# - message: of type Message (/simulations/message.py)
-# - current_time
-
+    # ==========================Send Message over Network=======================
+    
+        # Description: Determines whether to send a Message
+        #              Based on packet loss and delay
+    
+        # Parameters:
+        #  -  message: Message to reject or send over network
+        #  -  current_time 
+    
+        # Return:
+        # - None 
+    # ============================================================================
     def send(self, message, current_time):
 
         # chance of packet_loss, do not send message
         if random.random() < self.packet_loss:
             return
 
-        #simulating delay of message 
-        delay = random.uniform(
-            self.delay_min,
-            self.delay_max
-        )
+        #-------------------------------------------
+        # No packet loss; send Message
+        # simulating delay of message 
+        delay = random.uniform(self.delay_min, self.delay_max)
 
         arrival_time = current_time + delay
 
-        self.in_transit.append(
-            (arrival_time, message)
-        )
+        # add message to in_transit array
+        self.in_transit.append((arrival_time, message))
 
+     # ==========================Check for Delivered Messages=======================
+        
+        # Description: Determines whether a message has been delivered or still in transit
+        
+        # Parameters:
+        #  -  current_time 
+        
+        # Return:
+        # - array of messages that have been delivered
+    # ============================================================================
 #--------------------------------------------------------
-# returns a list of delivered messages at a given state. 
-# Messages that have no been processed will remain in transit
-
-# @params 
-
-# - message: of type Message (/simulations/message.py)
-# - current_time
-
-# @return 
-# - array of delivered messages
     def delivered_messages(self, current_time):
         
         delivered = []
@@ -69,11 +82,9 @@ class Network:
             if arrival_time <= current_time:
                 delivered.append(message)
             else:
-                remaining.append
-                (
-                    (arrival_time,message)
-                )
+                remaining.append((arrival_time,message))
             
+        # update in_transit to only have messages that have not been delivered yet
         self.in_transit = remaining
         
         return delivered

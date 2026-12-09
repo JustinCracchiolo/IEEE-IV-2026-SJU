@@ -7,6 +7,12 @@ No filter Algorithm.
 
 All messages are accepted regardless of age
 """
+
+"""
+Contents:
+    - constructor
+    - accept message 
+"""
 # ===========================================================================
 
 class NoFilterAlgorithm(ValidityAlgorithm):

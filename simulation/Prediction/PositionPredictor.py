@@ -4,9 +4,15 @@ from Communication.message import Message as message
 # ==========================PositionPredictor Class=======================
 
 """
-Returns position and velocity for vehicle based on information from message.
+Based on the information from messages over the network, predict the 
+state of the that vehicle
 """
 
+"""
+Contents:
+    - predict vehicle position 
+    - predict vehicle state 
+"""
 # ===============================================================
 
 class PositionPredictor:
@@ -14,17 +20,19 @@ class PositionPredictor:
     def __init__(self):
         pass
 
-#=========================Predict position method===========================  
-    # @params
-    # message - message from vehicles as type Message
-    # current_time of simulation 
+    #=========================Predict position method===========================  
+        # Paramters:
+        # - message: message from vehicles as type Message
+        # - current_time 
 
-    # @return
-    # predicted_x: x position based on message data
-    # predicted_y: y position based on message data
+        # Returns:
+        # - predicted_x: x position based on message data
+        # - predicted_y: y position based on message data
+    # =========================================================================== 
     
     def predict_pos(self, message, current_time):
-        age = current_time - message.timestamp
+        
+        age = message.get_aoi(current_time)
         
         predicted_pos_x = (message.pos_x + message.v_x * age + 0.5 * message.a_x * age**2)
         
@@ -32,23 +40,20 @@ class PositionPredictor:
         
         return predicted_pos_x, predicted_pos_y
 
-#==========================Predict state method========================================
-    # @params
-    # message - message from vehicles as type Message
-    # current_time of simulation 
+    # ==========================Predict state method========================================
+        # Parameters: 
+        # - message: message from vehicles as type Message
+        # current_time
 
-    # @return
-    # predicted_x: x position based on message data
-    # predicted_y: y position based on message data
-    # predicted_vx: velociity on x axis based on message data
-    # predicted_vx: velocity on y axis based on message data
-
+        # Returns:
+        # - predicted_x: x position based on message data
+        # - predicted_y: y position based on message data
+        # - predicted_vx: velociity on x axis based on message data
+        # - predicted_vx: velocity on y axis based on message data
+    # ======================================================================================
     def predict_state(self,message,current_time):
         
-        age = self.calculate_age(
-            message,
-            current_time
-        )
+        age = message.get_aoi(current_time)
 
         predicted_x = (
             message.x

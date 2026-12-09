@@ -1,6 +1,7 @@
 # ==========================Message Class=======================
 
 """
+Creates a message object that vehicles will use to communicate over the network
 """
 
 # ===================================================================
