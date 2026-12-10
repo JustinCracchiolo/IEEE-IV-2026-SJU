@@ -1,14 +1,30 @@
 from MovementModel.MovementModel import MovementModel
+# ==========================Lane Change Model Class=======================
 
-class LaneChangeModel(
-    MovementModel
-):
+"""
+Simulates vehicle changing lanes
+"""
 
-    def __init__(
-        self,
-        target_lane,
-        lateral_speed=2.0
-    ):
+"""
+Contents:
+    - constructor
+    - update vehicle speed to change lanes
+"""
+# ==========================================================================
+class LaneChangeModel(MovementModel):
+
+    # ==========================Lane Change Consturctor=======================
+                
+        # Description: Set the mode for changing lanes
+                
+        # Parameters:
+        # - target_lane: lane you want vehicle to go to
+        # - lateral_speed: speed that vehicle will change lanes
+                
+        # Return:
+        # - None
+    # ==========================================================================
+    def __init__(self,target_lane,lateral_speed=2.0):
 
         self.name = "lane_change"
 
@@ -16,8 +32,20 @@ class LaneChangeModel(
 
         self.lateral_speed = lateral_speed
 
+     # ==========================Update vehicle to change lanes=======================
+                
+            # Description: Change the lane the vehicle is currently in
+                
+            # Parameters:
+            # - vehicle: target vehicle
+            # - dt: change in time
+                
+            # Return:
+            # - None
+    # ==========================================================================
     def update(self,vehicle,dt):
 
+        #under a three lane system
         lane_y = {
             1: 0.0,
             2: 4.0,

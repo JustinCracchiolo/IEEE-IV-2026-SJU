@@ -1,6 +1,11 @@
 import math
 import statistics
+# ==========================Metric Collector Class=======================
 
+"""
+Class for collecting all the data from the simulation
+"""
+# =========================================================================
 
 class MetricsCollector:
 

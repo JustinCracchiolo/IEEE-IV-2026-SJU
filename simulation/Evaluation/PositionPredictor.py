@@ -1,4 +1,3 @@
-#class that takes in data from vehicle messages and calculates metrics. To be checked against ground truth
 from Communication.message import Message as message
 
 # ==========================PositionPredictor Class=======================

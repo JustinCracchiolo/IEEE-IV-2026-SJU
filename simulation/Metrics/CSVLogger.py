@@ -1,23 +1,22 @@
 import csv
 import os
+# ==========================CSV Logger Class=======================
 
+"""
+Class for setting up csv files
+"""
+# =========================================================================
 
 class CSVLogger:
 
-    def __init__(
-        self,
-        filename
-    ):
-
+    def __init__(self,filename):
         self.filename = filename
+
+    #=============================================================
 
     def initialize(self):
 
-        with open(
-            self.filename,
-            mode="w",
-            newline=""
-        ) as file:
+        with open(self.filename, mode="w", newline="") as file:
 
             writer = csv.writer(file)
 
@@ -46,27 +45,12 @@ class CSVLogger:
                 "position_threshold"
 
             ])
+    #=====================================================================================
 
-    def log_observation(
-        self,
-        run_id,
-        vehicle_id,
-        algorithm,
-        movement_type,
-        aoi,
-        delay,
-        packet_loss,
-        prediction_error,
-        valid,
-        accepted,
-        threshold
-    ):
+    def log_observation(self,run_id,vehicle_id,algorithm,movement_type,aoi,delay,packet_loss,
+                        prediction_error, valid,accepted, threshold):
 
-        with open(
-            self.filename,
-            mode="a",
-            newline=""
-        ) as file:
+        with open(self.filename,mode="a",newline="") as file:
 
             writer = csv.writer(file)
 
@@ -95,6 +79,8 @@ class CSVLogger:
                 threshold
 
             ])
+
+    #==============================================================================================
 
     def exists(self):
 

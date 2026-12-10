@@ -4,6 +4,13 @@
 Creates a message object that vehicles will use to communicate over the network
 """
 
+"""
+Contents:
+    - constructor
+    - get AOI
+    - to dictionary
+    - stringify
+"""
 # ===================================================================
 
 class Message:

@@ -6,6 +6,13 @@ Network determines is a Message should be delivered over the network.
 It also keeps track of messages that have been delivered or those
 stil in transit.
 """
+
+"""
+Contents:
+    - constructor
+    - send message
+    - get delivered messages
+"""
 # ===================================================================
 
 class Network:
@@ -71,7 +78,6 @@ class Network:
         # Return:
         # - array of messages that have been delivered
     # ============================================================================
-#--------------------------------------------------------
     def delivered_messages(self, current_time):
         
         delivered = []
