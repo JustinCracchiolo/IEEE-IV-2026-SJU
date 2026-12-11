@@ -55,30 +55,30 @@ class PositionPredictor:
         age = message.get_aoi(current_time)
 
         predicted_x = (
-            message.x
-            + message.vx * age
-            + 0.5 * message.ax * age**2
+            message.pos_x
+            + message.v_x * age
+            + 0.5 * message.a_x * age**2
         )
 
         predicted_y = (
-            message.y
-            + message.vy * age
-            + 0.5 * message.ay * age**2
+            message.pos_y
+            + message.v_y * age
+            + 0.5 * message.a_y * age**2
         )
 
         predicted_vx = (
-            message.vx
-            + message.ax * age
+            message.v_x
+            + message.a_x * age
         )
 
         predicted_vy = (
-            message.vy
-            + message.ay * age
+            message.v_y
+            + message.a_y * age
         )
 
         return {
-            "x": predicted_x,
-            "y": predicted_y,
-            "vx": predicted_vx,
-            "vy": predicted_vy
+            "pos_x": predicted_x,
+            "pos_y": predicted_y,
+            "v_x": predicted_vx,
+            "v_y": predicted_vy
         }

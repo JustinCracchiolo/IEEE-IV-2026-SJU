@@ -63,6 +63,8 @@ class Vehicle:
 
         self.movement_model = movement_model
 
+        self.lane = lane
+
     
     # =======================Vehicle update method==============================
     # Description: Update the vehicles true position and velcoity (ground truth)
@@ -121,14 +123,14 @@ class Vehicle:
         return Message(
             object_id=self.vehicle_id,
 
-            x=self.pos_x,
-            y=self.pos_y,
+            pos_x=self.pos_x,
+            pos_y=self.pos_y,
 
-            vx=self.v_x,
-            vy=self.v_y,
+            v_x=self.v_x,
+            v_y=self.v_y,
 
-            ax=self.a_x,
-            ay=self.a_y,
+            a_x=self.a_x,
+            a_y=self.a_y,
 
             timestamp=timestamp,
 

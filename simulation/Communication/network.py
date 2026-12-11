@@ -38,6 +38,11 @@ class Network:
         self.delay_max = delay_max
         self.packet_loss = packet_loss
 
+        #keeps track of message statistics for graphing and analysis
+        self.messages_sent = 0
+        self.messages_dropped = 0
+        self.messages_delivered = 0
+        
         self.in_transit = []
 
     # ==========================Send Message over Network=======================
@@ -56,6 +61,7 @@ class Network:
 
         # chance of packet_loss, do not send message
         if random.random() < self.packet_loss:
+            self.messages_dropped += 1
             return
 
         #-------------------------------------------
@@ -66,7 +72,9 @@ class Network:
         arrival_time = current_time + delay
 
         # add message to in_transit array
-        self.in_transit.append((arrival_time, message))
+        self.in_transit.append((arrival_time, delay, message))
+
+        self.messages_sent += 1
 
      # ==========================Check for Delivered Messages=======================
         
@@ -83,14 +91,27 @@ class Network:
         delivered = []
         remaining = []
         
-        for arrival_time, message in self.in_transit:
+        for arrival_time, delay, message in self.in_transit:
             
             if arrival_time <= current_time:
-                delivered.append(message)
+                delivered.append(message, delay)
             else:
-                remaining.append((arrival_time,message))
+                remaining.append((arrival_time, delay, message))
             
         # update in_transit to only have messages that have not been delivered yet
         self.in_transit = remaining
+
+        self.messages_delivered += len(delivered)
         
         return delivered
+    
+        
+    def get_network_statistics(self):
+        
+        return {
+            "messages_sent": self.messages_sent,
+            
+            "messages_dropped": self.messages_dropped,
+            
+            "messages_delivered": self.messages_delivered    
+        }

@@ -95,8 +95,8 @@ class Message:
             "vel_uncertainty":
                 self.vel_uncertainty,
 
-            "movement_type":
-                self.movement_type
+            "movement_model":
+                self.movement_model
         }
 
     #=====================Stringify Message=====================================
