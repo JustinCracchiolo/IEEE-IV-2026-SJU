@@ -8,12 +8,6 @@ Running the simulations
 Stores all vehicles in the simulation
 Makes a network
 """
-
-"""
-Contents:
-    - constructor
-    - update acceleration
-"""
 # ==========================================================================
 
 class ExperimentRunner:

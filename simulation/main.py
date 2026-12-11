@@ -12,6 +12,13 @@ from Algorithms.NoFilterAlgorithm import NoFilterAlgorithm
 
 from Algorithms.FixedAOI import FixedAoI
 
+# ==========================Main Class=======================
+
+"""
+This is the file you run to start the simulation
+"""
+# ==========================================================================
+
 from ExperimentRunner import (
     ExperimentRunner
 )
