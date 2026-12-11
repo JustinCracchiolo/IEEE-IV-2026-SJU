@@ -1,0 +1,13 @@
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# VS Code
+.vscode/
+
+# ma*OS
+.DS_Store
+
+# Generated experime*t files
+*.csv
+*.png

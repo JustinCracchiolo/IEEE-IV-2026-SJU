@@ -94,7 +94,7 @@ class Network:
         for arrival_time, delay, message in self.in_transit:
             
             if arrival_time <= current_time:
-                delivered.append(message, delay)
+                delivered.append((message, delay))
             else:
                 remaining.append((arrival_time, delay, message))
             
@@ -104,8 +104,8 @@ class Network:
         self.messages_delivered += len(delivered)
         
         return delivered
-    
-        
+
+
     def get_network_statistics(self):
         
         return {

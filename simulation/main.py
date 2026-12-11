@@ -4,11 +4,11 @@ from Communication.network import Network
 
 from Evaluation.PositionPredictor import PositionPredictor
 
-from Evaluation.ValidityChecker import ValidityChecker
+from Evaluation.ValidityEvaluator import ValidityEvaluator
 
 from MovementModel.Acceleration import AccelerationModel
 
-from Algorithms.NoFilterAlgorithm import NoFilter
+from Algorithms.NoFilterAlgorithm import NoFilterAlgorithm
 
 from Algorithms.FixedAOI import FixedAoI
 
@@ -77,11 +77,11 @@ def main():
 
     predictor = PositionPredictor()
 
-    evaluator = ValidityChecker()
+    evaluator = ValidityEvaluator()
 
     algorithms = [
 
-        NoFilter(),
+        NoFilterAlgorithm(),
 
         FixedAoI(0.10)
 
