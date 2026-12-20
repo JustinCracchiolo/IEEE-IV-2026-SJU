@@ -8,112 +8,73 @@ from Evaluation.ValidityEvaluator import ValidityEvaluator
 
 from MovementModel.Acceleration import AccelerationModel
 
+from MovementModel.Braking import BrakingModel
+
+from MovementModel.ConstantSpeed import ConstantSpeedModel
+
+from MovementModel.LaneChange import LaneChangeModel
+
 from Algorithms.NoFilterAlgorithm import NoFilterAlgorithm
 
 from Algorithms.FixedAOI import FixedAoI
+
+from Algorithms.AdaptiveAOI import AdaptiveAoIAlgorithm
+
+from Algorithms.ADVE import ADVEAlgorithm
 
 # ==========================Main Class=======================
 
 """
 This is the file you run to start the simulation
+For a certain number of lanes each with a width of 4 m
 """
 # ==========================================================================
 
-from ExperimentRunner import (
-    ExperimentRunner
-)
+from ExperimentRunner import (ExperimentRunner)
 
 
 def main():
 
+    #Make vehicles to use during simulation
+    #Each vehicle is assigned a movement model. These should be the same for all vehicles
     vehicles = [
 
-        Vehicle(
-            vehicle_id=1,
-
-            lane=1,
-
-            pos_x=0,
-
-            pos_y=0,
-
-            v_x=20,
-
-            v_y=0,
-
-            a_x=0,
-
-            a_y=0,
-
-            movement_model=
-                AccelerationModel()
+        Vehicle(vehicle_id=1, lane=1, pos_x=0, pos_y=0, v_x=20, v_y=0, a_x=0, a_y=0, 
+                movement_model= ConstantSpeedModel()  #TO CHANGE PER MOVEMENT MODEL
         ),
-
-        Vehicle(
-            vehicle_id=2,
-
-            lane=2,
-
-            pos_x=100,
-
-            pos_y=4,
-
-            v_x=25,
-
-            v_y=0,
-
-            a_x=0,
-
-            a_y=0,
-
-            movement_model=
-                AccelerationModel()
+        
+        Vehicle(vehicle_id=2, lane=2, pos_x=0, pos_y=0, v_x=25, v_y=0, a_x=0, a_y=0,
+                movement_model= ConstantSpeedModel() #TO CHANGE PER MOVEMENT MODEL
         )
-
     ]
 
-    network = Network(
-
-        delay_min=0.02,
-
-        delay_max=0.50,
-
-        packet_loss=0.05
-
+    #Making a network.
+    #Communcation delay for this simulation is between 20-500 ms
+    #Packet loss can be changed here for the entire simulation
+    network = Network(delay_min=0.02, delay_max=0.50, packet_loss=0.00 #TO CHANGE [0, 0.05, 0.10, 0.20]
     )
 
     predictor = PositionPredictor()
 
     evaluator = ValidityEvaluator()
 
+    #This array contains all the algorithms you want to run in the simulation
+    #Options include: NoFilterAlgorithm, ADVE, FixedAOI, and AdaptiveAOI 
     algorithms = [
 
         NoFilterAlgorithm(),
 
-        FixedAoI(0.10)
+        #FixedAoI(0.10)
 
     ]
 
-    runner = ExperimentRunner(
-
-        vehicles=vehicles,
-
-        network=network,
-
-        predictor=predictor,
-
-        evaluator=evaluator,
-
-        algorithms=algorithms,
-
-        dt=0.1,
-
-        simulation_time=10
-
+    #Simulation time is the total time the simulation is run which can be changed
+    runner = ExperimentRunner(vehicles=vehicles, network=network, predictor=predictor, evaluator=evaluator,
+                              algorithms=algorithms, dt=0.1, simulation_time=10
     )
 
     runner.run()
 
-
+#Automatic start 
 if __name__ == "__main__":
     main()

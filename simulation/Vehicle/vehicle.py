@@ -29,11 +29,13 @@ class Vehicle:
     # ====================Constructor for Vehicle====================
     # Description: makes a new vehicle to add to simulation
 
+    # For this simulation the x axis is forward and backwards. The y axis is left and right
+
     # Parameters:
     #  -  vehicle_id: unique identifier for each vehicle
     #  -  lane: number that corresponds to what line vehicle is in
     #  -  pos_x: vehicle position on relative x axis
-    #  -  pos_y: vehicle position on relative y axis
+    #  -  pos_y: vehicle position on relative y axis. It is the lane times the road width of 4 m
     #  -  v_x: velocity on the relative x axis
     #  -  v_y: velocity on relative y axis
     #  -  a_x: acceleration on relative x axis
@@ -59,7 +61,7 @@ class Vehicle:
         self.v_y = v_y
 
         self.a_x = a_x
-        self.a_y = a_y
+        self.a_y = lane * 4
 
         self.movement_model = movement_model
 
@@ -90,7 +92,7 @@ class Vehicle:
     #===============================Change Vehicle Movement Model method==============================
     
     # Description:
-    # - Changes the type of model the vehicle is using in simulations 
+    # - Calls the given movement_model to do something
     # - Options include: constant speed, acceleration, breaking, and changing lanes (found in /MovementModel/...)
 
     # Parameters: 

@@ -55,26 +55,24 @@ class ExperimentRunner:
             # ------------------------------------------
             for vehicle in self.vehicles:
 
-                vehicle.apply_movement_model(
-                    self.dt
-                )
+                #Take the movement_model and do its action on the vehicle
+                vehicle.apply_movement_model(self.dt) 
 
-                vehicle.update(
-                    self.dt
-                )
+                #Update vehicle ground truth based on movement model
+                vehicle.update(self.dt)
 
             # ------------------------------------------
             # Generate and send messages
             # ------------------------------------------
             for vehicle in self.vehicles:
-
+                #Vehicle sends message over the network. There is a pos and vel uncertainty that can be changed
                 message = (
                     vehicle.generate_message(
                         timestamp=current_time,
 
-                        pos_uncertainty=0.5,
+                        pos_uncertainty=0.5, #TO BE CHANGED
 
-                        vel_uncertainty=0.2
+                        vel_uncertainty=0.2 #TO BE CHANGED
                     )
                 )
 
@@ -97,6 +95,7 @@ class ExperimentRunner:
             # ------------------------------------------
             for message, delay in delivered_messages:
 
+                #get vehicle that delivered message
                 source_vehicle = (
                     self.find_vehicle(
                         message.object_id
