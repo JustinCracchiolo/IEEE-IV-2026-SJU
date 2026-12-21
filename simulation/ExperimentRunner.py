@@ -1,18 +1,22 @@
 from Communication.message import Message
 from Communication.network import Network
 from Vehicle.vehicle import Vehicle 
+import math
 # ==========================Experiment Runner Class=======================
 
 """
 Running the simulations 
-Stores all vehicles in the simulation
-Makes a network
+Go until the end of simulation time
+Use the movement model to update each vehicles position
+Determine is messages should be sent via algorithm 
 """
 # ==========================================================================
 
 class ExperimentRunner:
 
-    def __init__(self,vehicles,network,predictor,evaluator,algorithms, dt, simulation_time, metrics_collector):
+    #NOTE: communication is the max distance to which a vehicle will receive a message from another vehicle. This can be changed
+    def __init__(self,vehicles,network,predictor,evaluator,algorithms, dt, simulation_time, 
+                 metrics_collector, communication_range = 300):
 
         self.vehicles = vehicles
 
@@ -30,6 +34,8 @@ class ExperimentRunner:
 
         self.metrics_collector = metrics_collector
 
+        self.communication_range = communication_range #CAN BE CHANGED
+
     
     # ==================================================
     # Find a vehicle by ID
@@ -43,6 +49,19 @@ class ExperimentRunner:
 
         return None
 
+    # ==================================================
+    # Calculate distance between vehicles and see if the range is valid
+    # ==================================================
+    def is_nearby(self, sender, receiver):
+        
+        distance = math.sqrt(
+            (sender.pos_x - receiver.pos_x)**2
+            +
+            (sender.pos_y - receiver.pos_y)**2
+        )
+        
+        return distance <= self.communication_range
+    
     # ==================================================
     # Main Simulation Loop
     # ==================================================
@@ -66,10 +85,10 @@ class ExperimentRunner:
             # ------------------------------------------
             # Generate and send messages
             # ------------------------------------------
-            for vehicle in self.vehicles:
+            for sender in self.vehicles:
                 #Vehicle sends message over the network. There is a pos and vel uncertainty that can be changed
                 message = (
-                    vehicle.generate_message(
+                    sender.generate_message(
                         timestamp=current_time,
 
                         pos_uncertainty=0.5, #TO BE CHANGED
@@ -78,13 +97,16 @@ class ExperimentRunner:
                     )
                 )
 
-                self.network.send(
-                    message,
-                    current_time
-                )
+                #send message to other vehicles excluding itself
+                for receiver in self.vehicles:
+                    if receiver.vehicle_id == sender.vehicle_id:
+                        continue
+
+                    if self.is_nearby(sender, receiver):
+                        self.network.send(message,current_time, receiver.vehicle_id)
 
             # ------------------------------------------
-            # Get delivered messages
+            # Get delivered messages from the network
             # ------------------------------------------
             delivered_messages = (
                 self.network.delivered_messages(
@@ -95,36 +117,31 @@ class ExperimentRunner:
             # ------------------------------------------
             # Process delivered messages
             # ------------------------------------------
-            for message, delay in delivered_messages:
+            for receiver_id, message, delay in delivered_messages:
 
-                #get vehicle that delivered message
-                source_vehicle = (
-                    self.find_vehicle(
-                        message.object_id
-                    )
-                )
+                receiver = (self.find_vehicle(receiver_id))
 
-                if source_vehicle is None:
+                if receiver is None:
+                    continue
+
+                
+                # Store message in receiving vehicle
+                receiver.received_messages(message)
+
+                sender = (self.find_vehicle(message.object_id))
+                
+                if sender is None:
                     continue
 
                 # ----------------------
                 # Ground Truth
                 # ----------------------
-                truth = (
-                    source_vehicle
-                    .get_ground_truth()
-                )
+                truth = (sender.get_ground_truth())
 
                 # ----------------------
                 # Prediction
                 # ----------------------
-                pred_x, pred_y = (
-                    self.predictor
-                    .predict_pos(
-                        message,
-                        current_time
-                    )
-                )
+                pred_x, pred_y = (self.predictor.predict_pos(message,current_time))
 
                 # ----------------------
                 # Error / Validity

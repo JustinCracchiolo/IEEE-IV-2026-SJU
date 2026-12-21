@@ -2,7 +2,8 @@ import random
 
 # ==========================Network Class=======================
 """
-Network determines is a Message should be delivered over the network.
+Network determines if a Message should be delivered over the network.
+Message targets specific vehicles
 It also keeps track of messages that have been delivered or those
 stil in transit.
 """
@@ -12,6 +13,7 @@ Contents:
     - constructor
     - send message
     - get delivered messages
+    - network statistics
 """
 # ===================================================================
 
@@ -47,17 +49,18 @@ class Network:
 
     # ==========================Send Message over Network=======================
     
-        # Description: Determines whether to send a Message
+        # Description: Determines whether to send a Message and who to send it to
         #              Based on packet loss and delay
     
         # Parameters:
         #  -  message: Message to reject or send over network
         #  -  current_time 
+        #  -  receiver_id: vehicle to send message to
     
         # Return:
         # - None 
     # ============================================================================
-    def send(self, message, current_time):
+    def send(self, message, current_time, receiver_id):
 
         # chance of packet_loss, do not send message
         if random.random() < self.packet_loss:
@@ -72,7 +75,7 @@ class Network:
         arrival_time = current_time + delay
 
         # add message to in_transit array
-        self.in_transit.append((arrival_time, delay, message))
+        self.in_transit.append((arrival_time, receiver_id, message, delay))
 
         self.messages_sent += 1
 
@@ -91,12 +94,12 @@ class Network:
         delivered = []
         remaining = []
         
-        for arrival_time, delay, message in self.in_transit:
+        for arrival_time, receiver_id, message, delay in self.in_transit:
             
             if arrival_time <= current_time:
-                delivered.append((message, delay))
+                delivered.append((receiver_id, message, delay))
             else:
-                remaining.append((arrival_time, delay, message))
+                remaining.append((arrival_time, receiver_id, delay, message))
             
         # update in_transit to only have messages that have not been delivered yet
         self.in_transit = remaining
@@ -105,7 +108,16 @@ class Network:
         
         return delivered
 
-
+    # ==========================Get Network Statistics=======================
+            
+        # Description: Get count of all messages sent, dropped, and delivered
+            
+        # Parameters:
+        #  -  None 
+            
+        # Return:
+        # - object of results
+    # ============================================================================
     def get_network_statistics(self):
         
         return {
