@@ -27,7 +27,7 @@ class BrakingModel(MovementModel):
         # Return:
         # - None
     # ==========================================================================
-    def __init__(self, min_brake=-4.0, max_brake=-1.0):
+    def __init__(self, min_brake=-4.0, max_brake=-1.0): #MIN AND MAX BREAK CAN BE CHANGED
 
         self.name = "braking"
 

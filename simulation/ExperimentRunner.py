@@ -12,7 +12,7 @@ Makes a network
 
 class ExperimentRunner:
 
-    def __init__(self,vehicles,network,predictor,evaluator,algorithms, dt, simulation_time):
+    def __init__(self,vehicles,network,predictor,evaluator,algorithms, dt, simulation_time, metrics_collector):
 
         self.vehicles = vehicles
 
@@ -27,6 +27,8 @@ class ExperimentRunner:
         self.dt = dt
 
         self.simulation_time = simulation_time
+
+        self.metrics_collector = metrics_collector
 
     
     # ==================================================
@@ -183,6 +185,12 @@ class ExperimentRunner:
                         )
 
                     )
+
+                    metrics = self.metrics_collectors[algorithm.name]
+                    
+                    metrics.record_error(result["error"])
+                    
+                    metrics.record_decision(actual_valid=result["valid"], accepted=accepted)
 
                     print(
 

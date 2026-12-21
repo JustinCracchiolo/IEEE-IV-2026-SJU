@@ -22,6 +22,8 @@ from Algorithms.AdaptiveAOI import AdaptiveAoIAlgorithm
 
 from Algorithms.ADVE import ADVEAlgorithm
 
+from Evaluation.MetricCollector import MetricsCollector
+
 # ==========================Main Class=======================
 
 """
@@ -58,6 +60,9 @@ def main():
 
     evaluator = ValidityEvaluator()
 
+    #Make metric collector for each algorithm
+    metrics_collectors = {algorithm.name: MetricsCollector() for algorithm in algorithms}
+
     #This array contains all the algorithms you want to run in the simulation
     #Options include: NoFilterAlgorithm, ADVE, FixedAOI, and AdaptiveAOI 
     algorithms = [
@@ -70,7 +75,7 @@ def main():
 
     #Simulation time is the total time the simulation is run which can be changed
     runner = ExperimentRunner(vehicles=vehicles, network=network, predictor=predictor, evaluator=evaluator,
-                              algorithms=algorithms, dt=0.1, simulation_time=10
+                              algorithms=algorithms, dt=0.1, simulation_time=10, metrics_collector=metrics_collectors
     )
 
     runner.run()

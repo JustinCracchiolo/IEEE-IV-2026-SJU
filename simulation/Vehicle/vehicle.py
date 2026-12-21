@@ -20,6 +20,7 @@ Contents:
     - update ground truth
     - change movement model 
     - generate Message
+    - receive message
     - get ground truth
 """
 # ===============================================================
@@ -55,17 +56,21 @@ class Vehicle:
         self.vehicle_id = vehicle_id
 
         self.pos_x = pos_x
-        self.pos_y = pos_y
+        self.pos_y = lane * 4
 
         self.v_x = v_x
         self.v_y = v_y
 
         self.a_x = a_x
-        self.a_y = lane * 4
+        self.a_y = a_y
 
         self.movement_model = movement_model
 
         self.lane = lane
+
+        #holds messages that a vehicle recieves
+        # vehicle id => message
+        self.received_messages = {}
 
     
     # =======================Vehicle update method==============================
@@ -142,6 +147,26 @@ class Vehicle:
             movement_model = self.movement_model
         )
 
+    #=========================Receive message from Vehicles========================
+        
+        # Description:
+        # - If a message is to be accepted by a vehicle based on the algorithm, it will do in the dict 
+    
+        # Parameters: 
+        # - message
+    
+        # Returns:  
+        # - NONE
+    #====================================================================================
+
+    #Because of delays, always take a newer observation over an older one
+    def receive_message(self, message):
+        previous = self.received_messages.get(message.object_id)
+        
+        if (previous is None or message.timestamp > previous.timestamp):
+            self.received_messages[message.object_id] = message
+
+    
     #=========================Get Vehicle Ground Truth==============================
     # Description: Returns the actual ground truth of a given vehicle in dictionary
 
