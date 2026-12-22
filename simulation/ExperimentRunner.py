@@ -145,7 +145,7 @@ class ExperimentRunner:
 
                 
                 # Store message in receiving vehicle
-                receiver.received_messages(message)
+                receiver.receive_message(message)
 
                 sender = (self.find_vehicle(message.object_id))
                 
@@ -180,6 +180,7 @@ class ExperimentRunner:
                 # ----------------------
                 # Print information
                 # ----------------------
+                """
                 print()
 
                 print(
@@ -206,6 +207,7 @@ class ExperimentRunner:
                     f"Valid: "
                     f"{result['valid']}"
                 )
+            """
 
                 # ----------------------
                 # Run Algorithms and filter messages
@@ -222,17 +224,20 @@ class ExperimentRunner:
 
                     )
 
-                    metrics = self.metrics_collectors[algorithm.name]
+                    metrics = self.metrics_collector[algorithm.name]
                     
-                    metrics.record_error(result["error"])
+                    metrics.record_aoi_error(message.get_aoi(current_time),result["error"])
                     
-                    metrics.record_decision(actual_valid=result["valid"], accepted=accepted)
+                    metrics.record_decision(actual_valid=result["valid"],accepted=accepted)
 
+                    """
                     print(
 
                         f"{algorithm.name}: "
                         f"{accepted}"
 
                     )
+                    """
+                
 
             current_time += self.dt

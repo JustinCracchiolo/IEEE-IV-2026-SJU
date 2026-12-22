@@ -14,6 +14,8 @@ class MetricsCollector:
         Stores metrics for a single simulation run.
         """
 
+        self.aoi_values = []
+
         # Position errors
         self.errors = []
 
@@ -33,6 +35,23 @@ class MetricsCollector:
 
         # Computational overhead
         self.decision_times = []
+
+    # ==========================Record AoI and Error========================
+    # Description:
+    # - Records the age of a received observation and its prediction error.
+    # - Used to generate AoI vs. position error graphs.
+     
+    # Parameters:
+    # - aoi: Age of Information in seconds
+    # - error: Euclidean position prediction error in meters
+
+    # Returns:
+    # - None
+    # ======================================================================
+
+    def record_aoi_error(self, aoi, error):
+        self.aoi_values.append(aoi)
+        self.errors.append(error)
 
     # =====================================================
     # Error Metrics

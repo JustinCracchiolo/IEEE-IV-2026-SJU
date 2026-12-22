@@ -24,6 +24,11 @@ from Algorithms.ADVE import ADVEAlgorithm
 
 from Evaluation.MetricCollector import MetricsCollector
 
+from Evaluation.plot_results import (
+    plot_aoi_vs_error,
+    plot_algorithm_comparison
+)
+
 # ==========================Main Class=======================
 
 """
@@ -41,12 +46,56 @@ def main():
     #Each vehicle is assigned a movement model. These should be the same for all vehicles
     vehicles = [
 
-        Vehicle(vehicle_id=1, lane=1, pos_x=0, pos_y=0, v_x=20, v_y=0, a_x=0, a_y=0, 
-                movement_model= ConstantSpeedModel()  #TO CHANGE PER MOVEMENT MODEL
+        # Vehicle 1: Constant speed
+        Vehicle(
+            vehicle_id=1,
+            lane=1,
+            pos_x=0,
+            pos_y=4,
+            v_x=25,
+            v_y=0,
+            a_x=0,
+            a_y=0,
+            movement_model=ConstantSpeedModel()
         ),
-        
-        Vehicle(vehicle_id=2, lane=2, pos_x=0, pos_y=0, v_x=25, v_y=0, a_x=0, a_y=0,
-                movement_model= ConstantSpeedModel() #TO CHANGE PER MOVEMENT MODEL
+
+        # Vehicle 2: Acceleration
+        Vehicle(
+            vehicle_id=2,
+            lane=2,
+            pos_x=30,
+            pos_y=8,
+            v_x=20,
+            v_y=0,
+            a_x=0,
+            a_y=0,
+            movement_model=AccelerationModel()
+        ),
+
+        # Vehicle 3: Braking
+        Vehicle(
+            vehicle_id=3,
+            lane=3,
+            pos_x=60,
+            pos_y=12,
+            v_x=30,
+            v_y=0,
+            a_x=0,
+            a_y=0,
+            movement_model=BrakingModel()
+        ),
+
+        # Vehicle 4: Lane changing
+        Vehicle(
+            vehicle_id=4,
+            lane=1,
+            pos_x=80,
+            pos_y=4,
+            v_x=28,
+            v_y=0,
+            a_x=0,
+            a_y=0,
+            movement_model=LaneChangeModel()
         )
     ]
 
@@ -60,18 +109,18 @@ def main():
 
     evaluator = ValidityEvaluator()
 
-    #Make metric collector for each algorithm
-    metrics_collectors = {algorithm.name: MetricsCollector() for algorithm in algorithms}
 
     #This array contains all the algorithms you want to run in the simulation
     #Options include: NoFilterAlgorithm, ADVE, FixedAOI, and AdaptiveAOI 
     algorithms = [
-
         NoFilterAlgorithm(),
-
-        #FixedAoI(0.10)
-
+        FixedAoI(0.1),
+        AdaptiveAoIAlgorithm(),
+        ADVEAlgorithm(1.0)
     ]
+
+    #Make metric collector for each algorithm
+    metrics_collectors = {algorithm.name: MetricsCollector() for algorithm in algorithms}
 
     #Simulation time is the total time the simulation is run which can be changed
     runner = ExperimentRunner(vehicles=vehicles, network=network, predictor=predictor, evaluator=evaluator,
@@ -79,6 +128,8 @@ def main():
     )
 
     runner.run()
+    plot_aoi_vs_error(metrics_collectors)
+    plot_algorithm_comparison(metrics_collectors)
 
 #Automatic start 
 if __name__ == "__main__":

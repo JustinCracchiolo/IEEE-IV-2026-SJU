@@ -99,7 +99,7 @@ class Network:
             if arrival_time <= current_time:
                 delivered.append((receiver_id, message, delay))
             else:
-                remaining.append((arrival_time, receiver_id, delay, message))
+                remaining.append((arrival_time, receiver_id, message, delay))
             
         # update in_transit to only have messages that have not been delivered yet
         self.in_transit = remaining
