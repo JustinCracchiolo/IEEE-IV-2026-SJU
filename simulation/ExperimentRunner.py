@@ -14,9 +14,10 @@ Determine is messages should be sent via algorithm
 
 class ExperimentRunner:
 
-    #NOTE: communication is the max distance to which a vehicle will receive a message from another vehicle. This can be changed
+    #NOTE: communication range is the max distance to which a vehicle will receive a message from another vehicle. 
+    #NOTE: detection range is the max distance to which a changing lane vehicle will detect other vehicles
     def __init__(self,vehicles,network,predictor,evaluator,algorithms, dt, simulation_time, 
-                 metrics_collector, communication_range = 300):
+                 metrics_collector, communication_range = 300, detection_range = 100):
 
         self.vehicles = vehicles
 
@@ -36,6 +37,7 @@ class ExperimentRunner:
 
         self.communication_range = communication_range #CAN BE CHANGED
 
+        self.detection_range = detection_range #CAN BE CHANGED
     
     # ==================================================
     # Find a vehicle by ID
@@ -51,8 +53,10 @@ class ExperimentRunner:
 
     # ==================================================
     # Calculate distance between vehicles and see if the range is valid
+    # Used for both lane changing model and sending messages
     # ==================================================
-    def is_nearby(self, sender, receiver):
+    # MaxDistance can be used for both lane changing model and sending messages model
+    def is_nearby(self, sender, receiver, maxDistance):
         
         distance = math.sqrt(
             (sender.pos_x - receiver.pos_x)**2
@@ -60,7 +64,7 @@ class ExperimentRunner:
             (sender.pos_y - receiver.pos_y)**2
         )
         
-        return distance <= self.communication_range
+        return distance <= maxDistance
     
     # ==================================================
     # Main Simulation Loop
@@ -75,6 +79,13 @@ class ExperimentRunner:
             # Update all vehicles
             # ------------------------------------------
             for vehicle in self.vehicles:
+
+                #nearby_vehicles is use for lane changing model
+                #it checks for nearby vehicles for each vehicle at a given snapshot
+                #it does this by using the set detection_range
+                nearby_vehicles = [other for other in self.vehicles if 
+                                   (other.vehicle_id != vehicle.vehicle_id and self.is_nearby(vehicle,other,self.detection_range))
+                ]
 
                 #Take the movement_model and do its action on the vehicle
                 vehicle.apply_movement_model(self.dt) 
@@ -102,7 +113,7 @@ class ExperimentRunner:
                     if receiver.vehicle_id == sender.vehicle_id:
                         continue
 
-                    if self.is_nearby(sender, receiver):
+                    if self.is_nearby(sender, receiver, self.communication_range):
                         self.network.send(message,current_time, receiver.vehicle_id)
 
             # ------------------------------------------
@@ -189,7 +200,7 @@ class ExperimentRunner:
                 )
 
                 # ----------------------
-                # Run Algorithms
+                # Run Algorithms and filter messages
                 # ----------------------
                 for algorithm in self.algorithms:
 

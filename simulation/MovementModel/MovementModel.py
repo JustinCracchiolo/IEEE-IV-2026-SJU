@@ -9,5 +9,5 @@ All movement models need to update vehicle information
 class MovementModel(ABC):
 
     @abstractmethod
-    def update(self, vehicle, dt):
+    def update(self, vehicle, dt, nearby_vehicles = None):
         pass

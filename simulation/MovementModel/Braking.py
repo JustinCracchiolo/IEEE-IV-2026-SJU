@@ -45,7 +45,7 @@ class BrakingModel(MovementModel):
         # Return:
         # - None
     # ==========================================================================
-    def update(self, vehicle, dt):
+    def update(self, vehicle, dt, nearby_vehicles = None):
 
         vehicle.a_x = random.uniform(self.min_brake,self.max_brake)
 

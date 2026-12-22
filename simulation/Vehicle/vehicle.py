@@ -107,8 +107,8 @@ class Vehicle:
     # - NONE
     #=================================================================================================
     
-    def apply_movement_model(self, dt):
-        self.movement_model.update(self,dt)
+    def apply_movement_model(self, dt, nearby_vehicles = None):
+        self.movement_model.update(self,dt, nearby_vehicles)
     
     #=========================Genereate messages between Vehicles========================
     

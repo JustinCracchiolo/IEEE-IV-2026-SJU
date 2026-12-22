@@ -38,7 +38,7 @@ class ConstantSpeedModel(MovementModel):
         # Return:
         # - None
     # ==========================================================================    
-    def update(self,vehicle,dt):
+    def update(self,vehicle,dt, nearby_vehicles = None):
 
         vehicle.a_x = 0.0
         vehicle.a_y = 0.0
