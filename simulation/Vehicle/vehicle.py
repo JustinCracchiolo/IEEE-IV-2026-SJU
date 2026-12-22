@@ -144,7 +144,7 @@ class Vehicle:
             pos_uncertainty=pos_uncertainty,
             vel_uncertainty=vel_uncertainty,
 
-            movement_model = self.movement_model
+            movement_model = self.movement_model.name
         )
 
     #=========================Receive message from Vehicles========================

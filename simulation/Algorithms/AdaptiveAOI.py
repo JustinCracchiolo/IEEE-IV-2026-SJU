@@ -25,7 +25,7 @@ class AdaptiveAoIAlgorithm(ValidityAlgorithm):
 
         self.name = "Adaptive AoI"
 
-        #age limits for different kinds of movement. CAN BE FINE TUNED
+        # age limits for different kinds of movement. CAN BE FINE TUNED
         self.age_limits = {
 
             "constant_speed": 0.50,
