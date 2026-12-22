@@ -27,6 +27,8 @@ Contents:
 
 class Vehicle:
 
+    MIN_SPEED=15.0
+    MAX_SPEED=35.0
     # ====================Constructor for Vehicle====================
     # Description: makes a new vehicle to add to simulation
 
@@ -86,12 +88,20 @@ class Vehicle:
     
     def update(self, dt):
 
-        #updating vehicle x and y position 
-        self.pos_x += self.v_x * dt + 0.5 * self.a_x * dt**2
-        self.pos_y += self.v_y * dt + 0.5 * self.a_y * dt**2
-
-        #updating vehicle velocity in x and y axis 
-        self.v_x += self.a_x * dt
+        # Calculate longitudinal velocity after acceleration
+        new_v_x = self.v_x + self.a_x * dt
+        
+        # Enforce speed limits
+        new_v_x = max(self.MIN_SPEED, min(self.MAX_SPEED, new_v_x))
+        
+        # Use average velocity over the time step
+        self.pos_x += (self.v_x + new_v_x) / 2 * dt
+        
+        self.v_x = new_v_x
+        
+        # Update lateral movement
+        self.pos_y += (self.v_y * dt + 0.5 * self.a_y * dt**2)
+        
         self.v_y += self.a_y * dt
 
     #===============================Change Vehicle Movement Model method==============================

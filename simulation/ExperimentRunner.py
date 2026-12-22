@@ -16,8 +16,9 @@ class ExperimentRunner:
 
     #NOTE: communication range is the max distance to which a vehicle will receive a message from another vehicle. 
     #NOTE: detection range is the max distance to which a changing lane vehicle will detect other vehicles
+    #NOTE: message_frequency is how often a vehicle generates a message in HZ. 
     def __init__(self,vehicles,network,predictor,evaluator,algorithms, dt, simulation_time, 
-                 metrics_collector, communication_range = 300, detection_range = 100):
+                 metrics_collector, communication_range = 300, detection_range = 100, message_frequency = 10):
 
         self.vehicles = vehicles
 
@@ -38,6 +39,8 @@ class ExperimentRunner:
         self.communication_range = communication_range #CAN BE CHANGED
 
         self.detection_range = detection_range #CAN BE CHANGED
+
+        self.message_interval = 1.0/message_frequency #CAN BE CHANGED
     
     # ==================================================
     # Find a vehicle by ID
@@ -72,6 +75,7 @@ class ExperimentRunner:
     def run(self):
 
         current_time = 0.0
+        next_message_time = 0.0
 
         while current_time < self.simulation_time:
 
@@ -96,26 +100,30 @@ class ExperimentRunner:
             # ------------------------------------------
             # Generate and send messages
             # ------------------------------------------
-            for sender in self.vehicles:
-                #Vehicle sends message over the network. There is a pos and vel uncertainty that can be changed
-                message = (
-                    sender.generate_message(
-                        timestamp=current_time,
-
-                        pos_uncertainty=0.5, #TO BE CHANGED
-
-                        vel_uncertainty=0.2 #TO BE CHANGED
+            if current_time + 1e-9 >= next_message_time:
+                for sender in self.vehicles:
+                    #Vehicle sends message over the network. There is a pos and vel uncertainty that can be changed
+                    message = (
+                        sender.generate_message(
+                                timestamp=current_time,
+                
+                                pos_uncertainty=0.5, #TO BE CHANGED
+                
+                                vel_uncertainty=0.2 #TO BE CHANGED
+                            )
                     )
-                )
+                
+                    #send message to other vehicles excluding itself
+                    for receiver in self.vehicles:
+                        if receiver.vehicle_id == sender.vehicle_id:
+                                continue
+                
+                        if self.is_nearby(sender, receiver, self.communication_range):
+                            self.network.send(message,current_time, receiver.vehicle_id)
 
-                #send message to other vehicles excluding itself
-                for receiver in self.vehicles:
-                    if receiver.vehicle_id == sender.vehicle_id:
-                        continue
-
-                    if self.is_nearby(sender, receiver, self.communication_range):
-                        self.network.send(message,current_time, receiver.vehicle_id)
-
+                #update message time interval
+                next_message_time += self.message_interval
+            
             # ------------------------------------------
             # Get delivered messages from the network
             # ------------------------------------------
