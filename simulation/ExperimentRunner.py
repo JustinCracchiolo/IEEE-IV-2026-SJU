@@ -18,7 +18,7 @@ class ExperimentRunner:
     #NOTE: detection range is the max distance to which a changing lane vehicle will detect other vehicles
     #NOTE: message_frequency is how often a vehicle generates a message in HZ. 
     def __init__(self,vehicles,network,predictor,evaluator,algorithms, dt, simulation_time, 
-                 metrics_collector, communication_range = 300, detection_range = 100, message_frequency = 10):
+                 metrics_collector, movement_metrics, communication_range = 300, detection_range = 100, message_frequency = 10):
 
         self.vehicles = vehicles
 
@@ -35,6 +35,8 @@ class ExperimentRunner:
         self.simulation_time = simulation_time
 
         self.metrics_collector = metrics_collector
+
+        self.movement_metrics = movement_metrics
 
         self.communication_range = communication_range #CAN BE CHANGED
 
@@ -107,9 +109,9 @@ class ExperimentRunner:
                         sender.generate_message(
                                 timestamp=current_time,
                 
-                                pos_uncertainty=0.5, #TO BE CHANGED
+                                pos_uncertainty=0.2, #TO BE CHANGED
                 
-                                vel_uncertainty=0.2 #TO BE CHANGED
+                                vel_uncertainty=0.1 #TO BE CHANGED
                             )
                     )
                 
@@ -165,17 +167,14 @@ class ExperimentRunner:
                 # ----------------------
                 # Error / Validity
                 # ----------------------
-                result = (
-                    self.evaluator.evaluate(
-                        pred_x,
-                        pred_y,
+                # threshold can be changed
+                result = (self.evaluator.evaluate(pred_x, pred_y, truth["x"], truth["y"], 0.5))
 
-                        truth["x"],
-                        truth["y"],
+                movement_type = message.movement_model
 
-                        1.0
-                    )
-                )
+                movement_metric = self.movement_metrics[movement_type]
+
+                movement_metric.record_aoi_error(message.get_aoi(current_time),result["error"])
 
                 # ----------------------
                 # Print information

@@ -1,4 +1,6 @@
 from Communication.message import Message
+import math
+import random
 
 # ==========================Vehicle Class=======================
 
@@ -139,13 +141,15 @@ class Vehicle:
 
         return Message(
             object_id=self.vehicle_id,
-
-            pos_x=self.pos_x,
-            pos_y=self.pos_y,
-
-            v_x=self.v_x,
-            v_y=self.v_y,
-
+            
+            pos_x=random.gauss(self.pos_x,pos_uncertainty),
+            
+            pos_y=random.gauss(self.pos_y,pos_uncertainty),
+            
+            v_x=random.gauss(self.v_x,vel_uncertainty),
+            
+            v_y=random.gauss(self.v_y,vel_uncertainty),
+            
             a_x=self.a_x,
             a_y=self.a_y,
 

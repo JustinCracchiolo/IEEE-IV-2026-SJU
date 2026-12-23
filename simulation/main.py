@@ -1,3 +1,5 @@
+import random
+
 from Vehicle.vehicle import Vehicle
 
 from Communication.network import Network
@@ -41,6 +43,10 @@ from ExperimentRunner import (ExperimentRunner)
 
 
 def main():
+
+    RANDOM_SEED = 42
+
+    random.seed(RANDOM_SEED)
 
     #Make vehicles to use during simulation
     #Each vehicle is assigned a movement model. These should be the same for all vehicles
@@ -116,19 +122,28 @@ def main():
         NoFilterAlgorithm(),
         FixedAoI(0.1),
         AdaptiveAoIAlgorithm(),
-        ADVEAlgorithm(1.0)
+        ADVEAlgorithm(0.5)
     ]
 
     #Make metric collector for each algorithm
     metrics_collectors = {algorithm.name: MetricsCollector() for algorithm in algorithms}
 
+    #Make metric collector for each movement model
+    movement_metrics = {
+        "constant_speed": MetricsCollector(),
+        "acceleration": MetricsCollector(),
+        "braking": MetricsCollector(),
+        "lane_change": MetricsCollector()
+    }
+
     #Simulation time is the total time the simulation is run which can be changed
     runner = ExperimentRunner(vehicles=vehicles, network=network, predictor=predictor, evaluator=evaluator,
-                              algorithms=algorithms, dt=0.1, simulation_time=10, metrics_collector=metrics_collectors
+                              algorithms=algorithms, dt=0.1, simulation_time=10, metrics_collector=metrics_collectors, 
+                              movement_metrics=movement_metrics
     )
 
     runner.run()
-    plot_aoi_vs_error(metrics_collectors)
+    plot_aoi_vs_error(movement_metrics)
     plot_algorithm_comparison(metrics_collectors)
 
 #Automatic start 

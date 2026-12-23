@@ -14,6 +14,7 @@ class MetricsCollector:
         Stores metrics for a single simulation run.
         """
 
+        # AOI values
         self.aoi_values = []
 
         # Position errors
@@ -100,10 +101,11 @@ class MetricsCollector:
         if actual_valid and not accepted:
             self.valid_rejections += 1
 
+    
     def stale_acceptance_rate(self):
 
         if self.invalid_observations == 0:
-            return 0.0
+            return None
 
         return (
             self.stale_accepts
@@ -113,7 +115,7 @@ class MetricsCollector:
     def valid_rejection_rate(self):
 
         if self.valid_observations == 0:
-            return 0.0
+            return None
 
         return (
             self.valid_rejections

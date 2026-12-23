@@ -1,6 +1,6 @@
-from scipy.stats import norm
+import math
+
 from Algorithms.ValidityAlgorithms import ValidityAlgorithm
-from Communication.message import Message
 
 # ==========================ADVE Algorithm Class=======================
 """
@@ -92,44 +92,44 @@ class ADVEAlgorithm(ValidityAlgorithm):
 
         return variance
 
+    
     # =================Estimate Observation Validity Probability============
-    #
-    # Uses a Gaussian distribution to estimate the probability that
-    # the true position error remains within the acceptable validity
-    # threshold.
-    #
-    # The probability is calculated using the cumulative distribution
-    # function (CDF) of the normal distribution.
-    #
+
+    # Description:
+    # Estimates the probability that the Euclidean position prediction
+    # error remains within the acceptable validity threshold.   
+
+    # Assumes independent, zero-mean Gaussian position errors in the
+    # X and Y directions, each having the same variance.
+
+    # Formula:
+    # P(valid) = 1 - exp(-threshold² / (2 * variance))
+    
     # Parameters:
-    # - variance: estimated position variance
-    #
+    # - variance: estimated position variance for each axis
+
     # Returns:
-    # - Probability that the observation remains valid
+    # - Probability that the observation remains valid (0 to 1)
     # ======================================================================
-    def estimate_validity_probability(self,variance):
 
-        sigma = variance**0.5
+    def estimate_validity_probability(self, variance):
 
-        threshold = (self.validity_threshold)
+        threshold = self.validity_threshold
 
-        return (
+        if variance <= 0:
+            return 1.0
 
-            norm.cdf(
-                threshold,
-                loc=0,
-                scale=sigma
-            )
-
+        probability = (
+            1.0
             -
-
-            norm.cdf(
-                -threshold,
-                loc=0,
-                scale=sigma
+            math.exp(
+                -(threshold**2)
+                /
+                (2.0 * variance)
             )
-
         )
+
+        return probability
 
     # =====================ADVE Acceptance Decision=========================
     #

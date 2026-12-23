@@ -50,12 +50,15 @@ def plot_algorithm_comparison(metrics_collectors):
 
         names.append(name)
 
+        stale_rate = metrics.stale_acceptance_rate()
+        rejection_rate = metrics.valid_rejection_rate()
+
         stale_rates.append(
-            metrics.stale_acceptance_rate()
+            np.nan if stale_rate is None else stale_rate
         )
 
         rejection_rates.append(
-            metrics.valid_rejection_rate()
+            np.nan if rejection_rate is None else rejection_rate
         )
 
     x = np.arange(len(names))
@@ -83,9 +86,11 @@ def plot_algorithm_comparison(metrics_collectors):
         rotation=15
     )
 
+    plt.xlabel("Algorithm")
     plt.ylabel("Rate")
     plt.title("Algorithm Comparison")
 
+    plt.ylim(0, 1)
     plt.legend()
     plt.grid(axis="y")
 
