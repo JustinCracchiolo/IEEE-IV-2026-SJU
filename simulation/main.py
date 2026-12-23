@@ -44,6 +44,7 @@ from ExperimentRunner import (ExperimentRunner)
 
 def main():
 
+    #this guarantees you get the same results everytime you run simulation
     RANDOM_SEED = 42
 
     random.seed(RANDOM_SEED)
